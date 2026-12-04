@@ -954,6 +954,10 @@ def main():
     robots = "User-agent: *\nAllow: /\n"
     if URL:
         robots += f"Sitemap: {abs_url('/sitemap.xml')}\n"
+        if MODE == "hub":   # point crawlers at the subdomain sitemaps too
+            for sub in (LAW_URL, FICTION_URL):
+                if sub:
+                    robots += f"Sitemap: {sub.rstrip('/')}/sitemap.xml\n"
         write("sitemap.xml", sitemap(articles, series, pieces))
         if MODE != "hub":
             write("feed.xml", feed(articles, pieces))
